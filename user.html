@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+  background:#121212;
+  color:#fff;
+  padding:20px;
+}
+
+/* GLASS EFFECT */
+.card{
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(20px);
+  border-radius:20px;
+  padding:20px;
+  border:1px solid rgba(255,255,255,0.1);
+  transition:0.3s;
+}
+
+/* HOVER */
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 10px 40px rgba(199,243,107,0.2);
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+/* BUTTON */
+.btn{
+  padding:10px 15px;
+  border-radius:20px;
+  background:#c7f36b;
+  color:#000;
+  text-decoration:none;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+/* TOP CARDS */
+.top-card{
+  background:linear-gradient(135deg,#c7f36b,#8bd93c);
+  color:#000;
+}
+
+/* MINI BARS */
+.mini-bars{
+  display:flex;
+  gap:4px;
+  margin-top:10px;
+}
+
+.mini-bars div{
+  width:6px;
+  background:#000;
+  border-radius:3px;
+  height:0;
+  animation:grow 1s forwards;
+}
+
+/* BAR ANIMATION */
+@keyframes grow{
+  from{height:0;}
+  to{height:40px;}
+}
+
+/* SECTION */
+.section{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:15px;
+  margin-top:20px;
+}
+
+/* HEATMAP */
+.heatmap{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:5px;
+}
+
+.heatmap div{
+  height:20px;
+  background:#444;
+  border-radius:4px;
+  transition:0.3s;
+}
+
+.heatmap div:hover{
+  background:#c7f36b;
+}
+
+/* BAR GRAPH */
+.bar-graph{
+  display:flex;
+  align-items:flex-end;
+  gap:10px;
+  height:120px;
+}
+
+.bar{
+  width:20px;
+  background:#8bd93c;
+  border-radius:5px;
+  height:0;
+  animation:growBar 1s forwards;
+}
+
+@keyframes growBar{
+  from{height:0;}
+}
+
+/* LINE GRAPH */
+.line{
+  height:100px;
+  background:linear-gradient(to top, rgba(199,243,107,0.4), transparent);
+  border-radius:10px;
+  position:relative;
+}
+
+.line::after{
+  content:"";
+  position:absolute;
+  width:10px;
+  height:10px;
+  background:#c7f36b;
+  border-radius:50%;
+  top:40%;
+  left:70%;
+  box-shadow:0 0 10px #c7f36b;
+}
+
+/* DONUT */
+.donut{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:conic-gradient(
+    #8bd93c 0% 40%,
+    #ff9f43 40% 65%,
+    #6c5ce7 65% 85%,
+    #555 85% 100%
+  );
+  margin:auto;
+}
+
+/* BOTTOM */
+.bottom{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:20px;
+}
+
+/* 📱 MOBILE */
+@media(max-width:900px){
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .section{
+    grid-template-columns:1fr;
+  }
+
+  .bottom{
+    grid-template-columns:1fr;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h2>Dashboard</h2>
+  <a href="login.html" class="btn"><- Back</a>
+</div>
+
+<!-- TOP -->
+<div class="grid">
+
+  <div class="card top-card">
+    <h4>New Patient Leads</h4>
+    <h2>$45,56.20</h2>
+
+    <div class="mini-bars">
+      <div style="animation-delay:0.1s"></div>
+      <div style="animation-delay:0.2s"></div>
+      <div style="animation-delay:0.3s"></div>
+      <div style="animation-delay:0.4s"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>Booked Appts</h4>
+    <h2>$18,56.20</h2>
+  </div>
+
+  <div class="card">
+    <h4>Conversion Rate</h4>
+    <h2>$28,56.20</h2>
+  </div>
+
+  <div class="card">
+    <h4>SMS Utilization</h4>
+    <h2>$38,56.20</h2>
+  </div>
+
+</div>
+
+<!-- MIDDLE -->
+<div class="section">
+
+  <div class="card">
+    <h4>Avg Voicemail</h4>
+    <div class="heatmap">
+      <div></div><div></div><div></div><div></div><div></div><div></div>
+      <div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>Patient Leads</h4>
+    <div class="bar-graph">
+      <div class="bar" style="height:60px"></div>
+      <div class="bar" style="height:90px"></div>
+      <div class="bar" style="height:120px"></div>
+      <div class="bar" style="height:80px"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>Top Agents</h4>
+    <div class="line"></div>
+  </div>
+
+</div>
+
+<!-- BOTTOM -->
+<div class="bottom">
+
+  <div class="card">
+    <h4>Top Marketing Channels</h4>
+    <div class="donut"></div>
+  </div>
+
+  <div class="card">
+    <h4>Reasons Not Booked</h4>
+    <div class="bar-graph">
+      <div class="bar" style="height:80px"></div>
+      <div class="bar" style="height:60px"></div>
+      <div class="bar" style="height:100px"></div>
+      <div class="bar" style="height:70px"></div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

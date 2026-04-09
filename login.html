@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+/* MAIN */
+.login-container{
+  display:flex;
+  min-height:100vh;
+  background:#000;
+}
+
+/* LEFT */
+.left{
+  flex:1;
+  background:url("blog5.webp") center/cover no-repeat;
+  position:relative;
+  color:#fff;
+}
+
+/* DARK + ORANGE OVERLAY */
+.left::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(0,0,0,0.8), rgba(0,0,0,0.95));
+}
+
+/* ORANGE GLOW */
+.left::after{
+  content:"";
+  position:absolute;
+  width:500px;
+  height:500px;
+  background: radial-gradient(circle, rgba(255,140,0,0.25), transparent 70%);
+  bottom:-100px;
+  left:-100px;
+  filter:blur(80px);
+}
+
+/* BACK */
+.back{
+  position:absolute;
+  top:25px;
+  left:25px;
+  color:#ff8c00;
+  text-decoration:none;
+  z-index:2;
+}
+
+/* CONTENT */
+.left-content{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  z-index:2;
+}
+
+.left-content h2{ color:#ff8c00; }
+.left-content h1{ font-size:42px; margin:15px 0; }
+.left-content p{ color:#aaa; }
+
+/* STATS */
+.stats{
+  display:flex;
+  justify-content:space-between;
+  margin-top:30px;
+}
+.stats h3{ color:#ff8c00; }
+
+/* RIGHT */
+.right{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle at top,#111,#000);
+  position:relative;
+}
+
+/* FORM */
+.form-box{
+  width:100%;
+  max-width:380px;
+  padding:35px;
+  border-radius:20px;
+  background: linear-gradient(145deg,#0d0d0d,#141414);
+  border:1px solid rgba(255,140,0,0.2);
+  color:#fff;
+  box-shadow:0 20px 60px rgba(0,0,0,0.7);
+}
+
+/* TITLE */
+.form-box h2{ font-size:28px; }
+.form-box p{ color:#aaa; }
+
+/* INPUT */
+input, select{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:10px;
+  border:1px solid #222;
+  background:#111;
+  color:#fff;
+}
+
+/* FOCUS */
+input:focus, select:focus{
+  border:1px solid #ff8c00;
+  box-shadow:0 0 10px rgba(255,140,0,0.3);
+  outline:none;
+}
+
+/* PASSWORD */
+.password-box{
+  position:relative;
+}
+.password-box i{
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  cursor:pointer;
+}
+
+/* ROW */
+.row{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+}
+
+/* FORGOT */
+.forgot{
+  color:#ff8c00;
+}
+
+/* BUTTON */
+.btn{
+  width:100%;
+  padding:14px;
+  background:linear-gradient(90deg,#ff8c00,#ff5e00);
+  border:none;
+  border-radius:10px;
+  color:#000;
+  font-weight:600;
+  margin-top:15px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  box-shadow:0 10px 30px rgba(255,140,0,0.4);
+}
+
+/* SOCIAL */
+.social{
+  display:flex;
+  gap:10px;
+  margin-top:15px;
+}
+.social button{
+  flex:1;
+  padding:10px;
+  border-radius:10px;
+  background:#111;
+  color:#fff;
+  border:1px solid #222;
+}
+
+/* SIGNUP */
+.signup{
+  margin-top:15px;
+}
+.signup a{
+  color:#ff8c00;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+
+  .left{ display:none; }
+
+  .right{
+    width:100%;
+    min-height:100vh;
+    padding:20px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+  <!-- LEFT -->
+  <div class="left">
+    <a href="home.html" class="back" onclick="goBack()">← Back</a>
+
+    <div class="left-content">
+      <h2>IT Solutions</h2>
+      <h1>Secure Access Portal</h1>
+      <p>Manage your systems with confidence</p>
+
+      <div class="stats">
+        <div><h3>10K+</h3><p>Clients</p></div>
+        <div><h3>99%</h3><p>Security</p></div>
+        <div><h3>24/7</h3><p>Support</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+
+    <div class="form-box">
+
+      <h2>Sign In</h2>
+      <p>Access your dashboard</p>
+
+      <form id="loginForm">
+
+        <label>Role</label>
+        <select id="role" required>
+          <option value="">Select role</option>
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+
+        <label>Email</label>
+        <input type="email" required>
+
+        <label>Password</label>
+        <div class="password-box">
+          <input type="password" id="pass" required>
+          <i onclick="togglePass()">👁</i>
+        </div>
+
+        <div class="row">
+          <label><input type="checkbox"> Remember</label>
+          <a href="404.html" class="forgot">Forgot?</a>
+        </div>
+
+        <button type="submit" class="btn">Sign In</button>
+
+      </form>
+
+      <div class="social">
+        <button>Google</button>
+        <button>Facebook</button>
+      </div>
+
+      <div class="signup">
+        Don't have an account? <a href="signup.html">Sign up</a>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+document.getElementById("loginForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const role = document.getElementById("role").value;
+
+  if(role === ""){
+    alert("Select role!");
+    return;
+  }
+
+  window.location.href = role === "user" ? "user.html" : "admin.html";
+});
+
+function togglePass(){
+  const pass = document.getElementById("pass");
+  pass.type = pass.type === "password" ? "text" : "password";
+}
+
+function goBack(){
+  window.history.back();
+}
+
+</script>
+
+</body>
+</html>

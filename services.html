@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Stackly </title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+/* HEADER */
+.header{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:30px 80px;
+    z-index:1000;
+    transition:0.4s;
+    background:transparent;
+}
+
+.header.scrolled{
+    background:#000000;
+    box-shadow:0 8px 25px rgba(0,0,0,0.5);
+}
+
+/* LOGO */
+.logo img{
+    height: 60px;
+    filter: brightness(0) saturate(100%) invert(56%) sepia(98%) saturate(748%);
+}
+
+/* NAV DESKTOP */
+.nav{
+    display:flex;
+    gap:50px;
+    align-items:center;
+}
+
+.nav a{
+    text-decoration:none;
+    color:#fff;
+    font-size:18px;
+    transition:0.3s;
+}
+
+.nav a:hover,
+.nav .active{
+    color:#ff8215;
+}
+
+.nav a span{
+    font-size:12px;
+    margin-left:6px;
+}
+
+/* LOGIN BUTTON */
+.login-btn{
+    background:#ff7a1a;
+    color:white;
+    padding:10px 30px;
+    border-radius:30px;
+    border:2px solid white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.login-btn:hover{
+    background:white;
+    color:#ff7a1a;
+}
+
+/* HAMBURGER */
+.hamburger{
+    display:none;
+    font-size:32px;
+    color:white;
+    cursor:pointer;
+}
+
+/* OVERLAY */
+.overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    background:rgba(0,0,0,0.5);
+    opacity:0;
+    visibility:hidden;
+    transition:0.3s;
+    z-index:999;
+}
+
+.overlay.active{
+    opacity:1;
+    visibility:visible;
+}
+
+/* CLOSE BUTTON */
+.close-btn{
+    display:none;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+
+    .header{
+        padding:20px;
+    }
+
+    .logo img{
+        height:40px;
+    }
+
+    .nav{
+        position:fixed;
+        top:0;
+        right:-100%;
+        width:75%;
+        height:100vh;
+        background:#000000;
+        flex-direction:column;
+        align-items:flex-start;
+        padding:100px 30px;
+        gap:25px;
+        transition:0.4s ease;
+        z-index:1000;
+
+        transform:translateX(100%);
+        opacity:0;
+    }
+
+    .nav.active{
+        right:0;
+        transform:translateX(0);
+        opacity:1;
+    }
+
+    /* ANIMATION ITEMS */
+    .nav a{
+        opacity:0;
+        transform:translateX(30px);
+    }
+
+    .nav.active a{
+        opacity:1;
+        transform:translateX(0);
+        transition:0.4s;
+    }
+
+    .nav.active a:nth-child(2){ transition-delay:0.1s; }
+    .nav.active a:nth-child(3){ transition-delay:0.2s; }
+    .nav.active a:nth-child(4){ transition-delay:0.3s; }
+    .nav.active a:nth-child(5){ transition-delay:0.4s; }
+    .nav.active a:nth-child(6){ transition-delay:0.5s; }
+    .nav.active a:nth-child(7){ transition-delay:0.6s; }
+
+    /* MOBILE LOGIN */
+    .mobile-login{
+        margin-top:20px;
+        background:#ff7a1a;
+        padding:12px;
+        width:100%;
+        text-align:center;
+        border-radius:25px;
+        color:white;
+    }
+
+    .right{
+        display:none;
+    }
+
+    .hamburger{
+        display:block;
+    }
+
+    /* CLOSE BUTTON */
+    .close-btn{
+        display:block;
+        position:absolute;
+        top:20px;
+        right:20px;
+        font-size:28px;
+        color:white;
+        cursor:pointer;
+    }
+}
+.mobile-login{
+    display:none;
+}
+@media(max-width:900px){
+    .mobile-login{
+        display:block;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<header class="header" id="header">
+
+    <div class="logo">
+        <img src="logo.webp" alt="Stackly Logo">
+    </div>
+
+    <nav class="nav" id="nav">
+
+        <!-- CLOSE -->
+        <div class="close-btn" id="closeBtn">✕</div>
+
+        <a href="home.html">𝖧𝖮𝖬𝖤</a>
+        <a href="about.html">𝙰𝙱𝙾𝚄𝚃</a>
+        <a href="services.html" class="active">𝚂𝙴𝚁𝚅𝙸𝙲𝙴</a>
+        <a href="blog.html">𝙱𝙻𝙾𝙶 </a>
+        <a href="pages.html">𝙿𝙰𝙶𝙴𝚂</a>
+        <a href="contact.html">𝙲𝙾𝙽𝚃𝙰𝙲𝚃</a>
+
+        <!-- MOBILE LOGIN -->
+        <a href="login.html" class="mobile-login">𝙻𝙾𝙶𝙸𝙽</a>
+
+    </nav>
+
+    <div class="right">
+        <a href="login.html" class="login-btn">𝙻𝙾𝙶𝙸𝙽</a>
+    </div>
+
+    <div class="hamburger" id="hamburger">☰</div>
+
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+
+
+<script>
+const hamburger = document.getElementById("hamburger");
+const nav = document.getElementById("nav");
+const overlay = document.getElementById("overlay");
+const closeBtn = document.getElementById("closeBtn");
+
+hamburger.onclick = () => {
+    nav.classList.add("active");
+    overlay.classList.add("active");
+};
+
+overlay.onclick = closeMenu;
+closeBtn.onclick = closeMenu;
+
+function closeMenu(){
+    nav.classList.remove("active");
+    overlay.classList.remove("active");
+}
+
+const header = document.getElementById("header");
+
+window.addEventListener("scroll", () => {
+    if(window.scrollY > 50){
+        header.classList.add("scrolled");
+    } else {
+        header.classList.remove("scrolled");
+    }
+});
+</script>
+<section class="about-hero">
+
+    <!-- STRIP BACKGROUND -->
+    <div class="about-bg"></div>
+
+    <div class="about-content">
+
+        <h1>SERVICES</h1>
+
+        <div class="breadcrumb">
+            <span>🏠 Home</span>
+            <span>›</span>
+            <span class="active">SERVICES</span>
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+/* SECTION */
+.about-hero{
+    min-height:420px; /* 🔥 bigger */
+    background:#0b0b0b;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    padding:80px 20px;
+}
+
+/* 🔥 STRIP BACKGROUND (STATIC) */
+.about-bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:
+        radial-gradient(circle at right, rgba(255,140,0,0.3), transparent 60%),
+        repeating-radial-gradient(
+            circle,
+            rgba(255,140,0,0.1) 0px,
+            transparent 2px,
+            transparent 50px
+        );
+    opacity:0.8;
+}
+
+/* EXTRA WAVE GLOW */
+.about-hero::after{
+    content:"";
+    position:absolute;
+    width:120%;
+    height:250px;
+    bottom:-60px;
+    left:-10%;
+    background:radial-gradient(ellipse at center, rgba(255,140,0,0.25), transparent 70%);
+    filter:blur(50px);
+}
+
+/* CONTENT */
+.about-content{
+    position:relative;
+    z-index:2;
+}
+
+/* TITLE */
+.about-content h1{
+    font-size:72px;
+    margin-bottom:25px;
+    font-weight:600;
+}
+
+/* BREADCRUMB */
+.breadcrumb{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:rgba(255,255,255,0.08);
+    padding:12px 25px;
+    border-radius:30px;
+    font-size:14px;
+    backdrop-filter:blur(10px);
+}
+
+.breadcrumb span{
+    color:#ccc;
+}
+
+.breadcrumb .active{
+    color:#ff8c00;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    .about-hero{
+        min-height:260px;
+        padding:60px 15px;
+    }
+
+    .about-content h1{
+        font-size:42px;
+    }
+
+}
+
+</style>
+<section class="services">
+
+  <div class="services-grid">
+
+    <div class="service-card">
+      <span class="num">01.</span>
+      <div class="icon">💻</div>
+      <h3>Managed IT Services</h3>
+      <p>Comprehensive IT management including monitoring and maintenance.</p>
+      <a href="#">Learn More ↗</a>
+    </div>
+
+    <div class="service-card">
+      <span class="num">02.</span>
+      <div class="icon">☁️</div>
+      <h3>Cloud Computing</h3>
+      <p>Scalable cloud-based services for flexibility and efficiency.</p>
+      <a href="#">Learn More ↗</a>
+    </div>
+
+    <div class="service-card">
+      <span class="num">03.</span>
+      <div class="icon">🔐</div>
+      <h3>Cybersecurity Solutions</h3>
+      <p>Advanced security measures to protect your business.</p>
+      <a href="#">Learn More ↗</a>
+    </div>
+
+    <div class="service-card">
+      <span class="num">04.</span>
+      <div class="icon">⚙️</div>
+      <h3>IT Consulting & Strategy</h3>
+      <p>Optimize infrastructure and drive digital transformation.</p>
+      <a href="#">Learn More ↗</a>
+    </div>
+
+    <div class="service-card">
+      <span class="num">05.</span>
+      <div class="icon">🧩</div>
+      <h3>Software Development</h3>
+      <p>Custom web and mobile solutions tailored to your needs.</p>
+      <a href="#">Learn More ↗</a>
+    </div>
+
+    <div class="service-card">
+      <span class="num">06.</span>
+      <div class="icon">🌐</div>
+      <h3>Network Infrastructure</h3>
+      <p>Secure and high-performance networking systems.</p>
+      <a href="#">Learn More ↗</a>
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+
+/* SECTION */
+.services{
+  padding:100px 80px;
+  background:#000;
+}
+
+/* GRID */
+.services-grid{
+  display:grid;
+  grid-template-columns: repeat(3,1fr);
+  gap:30px;
+}
+
+/* CARD */
+.service-card{
+  background: linear-gradient(145deg,#0d0d0d,#141414);
+  padding:30px;
+  border-radius:20px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.05);
+  transition:0.4s ease;
+  color:#fff;
+}
+
+/* NUMBER */
+.num{
+  position:absolute;
+  top:15px;
+  right:20px;
+  color:#444;
+}
+
+/* ICON */
+.icon{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  color:#ff8c00;
+  margin-bottom:20px;
+  border:1px solid rgba(255,140,0,0.3);
+}
+
+/* TEXT */
+.service-card p{
+  color:#aaa;
+  font-size:14px;
+}
+
+/* LINK */
+.service-card a{
+  display:inline-block;
+  margin-top:15px;
+  color:#ff8c00;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+/* ORANGE BG EFFECT */
+.service-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(135deg,#ff8c00,#ff5e00);
+  opacity:0;
+  transition:0.4s;
+  z-index:0;
+}
+
+/* KEEP CONTENT ABOVE */
+.service-card *{
+  position:relative;
+  z-index:1;
+}
+
+/* HOVER / TOUCH */
+.service-card:hover::before,
+.service-card:active::before{
+  opacity:1;
+}
+
+.service-card:hover{
+  color:#000;
+  transform:translateY(-10px);
+  box-shadow:0 25px 70px rgba(255,140,0,0.4);
+}
+
+/* LINK CHANGE */
+.service-card:hover a{
+  color:#000;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  .services{
+    padding:60px 20px;
+  }
+
+  .services-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+</style>
+<section class="fintoX-contact-sec">
+
+  <!-- LEFT -->
+  <div class="fintoX-left">
+
+    <p class="fintoX-tag">[ GET IN TOUCH ]</p>
+
+    <h1>
+      Have any Questions on <br>
+      Mind? Get in Touch for <br>
+      Market Experts.
+    </h1>
+
+    <a href="contact.html" class="fintoX-btn">
+      Contact Us Now <span>↗</span>
+    </a>
+
+    <div class="fintoX-info">
+      <div>
+        <h4>Contact Info:</h4>
+        <p>+1 (009) 544-7818</p>
+        <p>support@tekmino.com</p>
+      </div>
+
+      <div>
+        <h4>Find Us:</h4>
+        <p>Renner Burg, West Rond,<br>MT 9421-030, USA.</p>
+      </div>
+
+      <div>
+        <h4>Opening Hour:</h4>
+        <p>Mon - Fri (Open)<br>09:00am - 06:00pm</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT FORM -->
+  <div class="fintoX-right">
+
+    <h2>Drop Us a <span>Line.</span></h2>
+
+    <!-- FORM -->
+    <form action="404.html" method="GET" class="fintoX-form">
+
+      <div class="fintoX-row">
+        <input type="text" name="name" placeholder="Full Name *" required>
+        <input type="email" name="email" placeholder="Email Address *" required>
+      </div>
+
+      <div class="fintoX-row">
+        <input type="tel" name="phone" placeholder="Phone Number *" required>
+        <select name="service" required>
+          <option value="">Select Service *</option>
+          <option>Managed IT Services</option>
+          <option>Cloud Computing</option>
+        </select>
+      </div>
+
+      <textarea name="message" placeholder="Type message *" required></textarea>
+
+      <button type="submit">Send Message ↗</button>
+
+    </form>
+
+  </div>
+
+</section>
+
+<style>
+
+/* SECTION */
+.fintoX-contact-sec{
+  position:relative;
+  padding:100px 80px;
+  display:flex;
+  justify-content:space-between;
+  gap:50px;
+  background:#000;
+  color:#fff;
+  overflow:hidden;
+}
+
+/* 🔥 ORANGE STRIP BG */
+.fintoX-contact-sec::before{
+  content:"";
+  position:absolute;
+  width:700px;
+  height:700px;
+  background: radial-gradient(circle, rgba(255,140,0,0.25) 0%, transparent 70%);
+  top:-100px;
+  left:-150px;
+  filter: blur(80px);
+  animation: fintoX-move 8s infinite alternate;
+}
+
+.fintoX-contact-sec::after{
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  background: radial-gradient(circle, rgba(255,140,0,0.15) 0%, transparent 70%);
+  bottom:-100px;
+  right:-100px;
+  filter: blur(100px);
+}
+
+/* ANIMATION */
+@keyframes fintoX-move{
+  0%{ transform:translate(0,0); }
+  100%{ transform:translate(80px,40px); }
+}
+
+/* LEFT */
+.fintoX-left{
+  width:50%;
+  z-index:1;
+}
+
+.fintoX-tag{
+  color:#ff8c00;
+  letter-spacing:2px;
+}
+
+.fintoX-left h1{
+  font-size:46px;
+  margin:20px 0;
+}
+
+/* BUTTON */
+.fintoX-btn{
+  display:inline-flex;
+  gap:10px;
+  background:#ff8c00;
+  padding:14px 25px;
+  border-radius:30px;
+  color:#000;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* INFO */
+.fintoX-info{
+  display:flex;
+  gap:40px;
+  margin-top:40px;
+}
+
+.fintoX-info p{
+  color:#aaa;
+  font-size:14px;
+}
+
+/* RIGHT */
+.fintoX-right{
+  width:40%;
+  background:#0d0d0d;
+  padding:30px;
+  border-radius:20px;
+  border:1px solid rgba(255,140,0,0.2);
+  z-index:1;
+}
+
+.fintoX-right span{
+  color:#ff8c00;
+}
+
+/* FORM */
+.fintoX-row{
+  display:flex;
+  gap:10px;
+}
+
+.fintoX-form input,
+.fintoX-form select,
+.fintoX-form textarea{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  background:#111;
+  border:1px solid #222;
+  border-radius:10px;
+  color:#fff;
+}
+
+/* FOCUS */
+.fintoX-form input:focus,
+.fintoX-form textarea:focus,
+.fintoX-form select:focus{
+  border:1px solid #ff8c00;
+  outline:none;
+}
+
+/* TEXTAREA */
+.fintoX-form textarea{
+  height:120px;
+}
+
+/* BUTTON */
+.fintoX-form button{
+  background:#ff8c00;
+  border:none;
+  padding:14px;
+  width:100%;
+  border-radius:30px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  .fintoX-contact-sec{
+    flex-direction:column;
+    padding:60px 20px;
+  }
+
+  .fintoX-left,
+  .fintoX-right{
+    width:100%;
+  }
+
+  .fintoX-info{
+    flex-direction:column;
+  }
+
+  .fintoX-row{
+    flex-direction:column;
+  }
+}
+
+</style>
+
+<section class="tek-pricing">
+
+    <!-- HEADER -->
+    <div class="tek-pricing-header">
+
+        <p class="tek-tag">// BEST PRICING</p>
+
+        <h2>
+            Pricing Plans to Find the <br>
+            Right <span>IT Support</span>
+        </h2>
+
+        <!-- TOGGLE -->
+        <div class="tek-toggle">
+            <span>Monthly</span>
+            <div class="toggle-btn" id="toggle"></div>
+            <span>Yearly <b>(Save 15%)</b></span>
+        </div>
+
+    </div>
+
+    <!-- CARDS -->
+    <div class="tek-pricing-grid">
+
+        <!-- BASIC -->
+        <div class="tek-price-card">
+            <h3>Basic Plan</h3>
+            <p>Essential Electrical Services</p>
+
+            <h2 class="price" data-month="99" data-year="84">$99</h2>
+
+            <a href="#" class="btn-outline">Choose Package</a>
+
+            <ul>
+                <li>✔ Essential IT Support</li>
+                <li>✔ Cloud Storage (50 GB)</li>
+                <li>✔ Monthly System Check</li>
+                <li>✔ Security Updates</li>
+            </ul>
+        </div>
+
+        <!-- STANDARD (ACTIVE) -->
+        <div class="tek-price-card active">
+            <h3>Standard Plan</h3>
+            <p>Complete Electrical Solutions</p>
+
+            <h2 class="price" data-month="249" data-year="211">$249</h2>
+
+            <a href="#" class="btn-dark">Choose Package</a>
+
+            <ul>
+                <li>✔ Advanced IT Management</li>
+                <li>✔ Cloud Storage (200 GB)</li>
+                <li>✔ Custom Software</li>
+                <li>✔ Threat Detection</li>
+            </ul>
+        </div>
+
+        <!-- PREMIUM -->
+        <div class="tek-price-card">
+            <h3>Premium Plan</h3>
+            <p>Advanced Electrical Services</p>
+
+            <h2 class="price" data-month="499" data-year="424">$499</h2>
+
+            <a href="#" class="btn-outline">Choose Package</a>
+
+            <ul>
+                <li>✔ Unlimited Storage</li>
+                <li>✔ Priority Support</li>
+                <li>✔ Cybersecurity</li>
+                <li>✔ 24/7 Service</li>
+            </ul>
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+/* SECTION */
+.tek-pricing{
+    background:#0b0b0b;
+    color:#fff;
+    padding:100px 80px;
+    text-align:center;
+}
+
+/* HEADER */
+.tek-pricing-header{
+    margin-bottom:60px;
+}
+
+.tek-tag{
+    color:#ff8c00;
+    margin-bottom:10px;
+}
+
+.tek-pricing h2{
+    font-size:42px;
+}
+
+.tek-pricing span{
+    color:#ff8c00;
+}
+
+/* TOGGLE */
+.tek-toggle{
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+}
+
+.toggle-btn{
+    width:50px;
+    height:25px;
+    background:#222;
+    border-radius:20px;
+    position:relative;
+    cursor:pointer;
+}
+
+.toggle-btn::before{
+    content:"";
+    width:20px;
+    height:20px;
+    background:#ff8c00;
+    position:absolute;
+    top:2.5px;
+    left:3px;
+    border-radius:50%;
+    transition:0.3s;
+}
+
+.toggle-btn.active::before{
+    transform:translateX(25px);
+}
+
+/* GRID */
+.tek-pricing-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+/* CARD */
+.tek-price-card{
+    background:#111;
+    padding:40px;
+    border-radius:20px;
+    transition:0.3s;
+    border:1px solid rgba(255,255,255,0.05);
+}
+
+/* ACTIVE */
+.tek-price-card.active{
+    background:#ff8c00;
+    color:#000;
+    transform:scale(1.05);
+}
+
+.tek-price-card.active .btn-dark{
+    background:#000;
+    color:#fff;
+}
+
+/* PRICE */
+.price{
+    font-size:48px;
+    margin:20px 0;
+}
+
+/* BUTTONS */
+.btn-outline{
+    display:inline-block;
+    border:1px solid #ff8c00;
+    padding:12px 20px;
+    border-radius:30px;
+    color:#fff;
+    text-decoration:none;
+    margin-bottom:20px;
+}
+
+.btn-dark{
+    display:inline-block;
+    background:#000;
+    color:#fff;
+    padding:12px 20px;
+    border-radius:30px;
+    text-decoration:none;
+    margin-bottom:20px;
+}
+
+/* LIST */
+ul{
+    list-style:none;
+    text-align:left;
+    padding:0;
+}
+
+ul li{
+    margin:10px 0;
+    color:#aaa;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    .tek-pricing{
+        padding:60px 20px;
+    }
+
+    .tek-pricing-grid{
+        grid-template-columns:1fr;
+    }
+
+    .tek-pricing h2{
+        font-size:28px;
+    }
+
+}
+
+</style>
+
+<script>
+
+/* TOGGLE FUNCTION */
+const toggle = document.getElementById("toggle");
+const prices = document.querySelectorAll(".price");
+
+let yearly = false;
+
+toggle.addEventListener("click", () => {
+    yearly = !yearly;
+    toggle.classList.toggle("active");
+
+    prices.forEach(price => {
+        price.innerText = "$" + (yearly ? price.dataset.year : price.dataset.month);
+    });
+});
+
+</script>
+
+<section class="tekmino-logo-section">
+
+    <div class="tekmino-logo-title">
+        Join Over <span>1000+</span> Companies with STACKLY Here
+    </div>
+
+    <div class="tekmino-logo-slider">
+        <div class="tekmino-logo-track">
+
+            <!-- LOGOS -->
+            <div class="tekmino-logo-card">coudac™</div>
+            <div class="tekmino-logo-card">flomodia™</div>
+            <div class="tekmino-logo-card">WEGLOT</div>
+            <div class="tekmino-logo-card">Influence4You</div>
+
+            <!-- DUPLICATE FOR LOOP -->
+            <div class="tekmino-logo-card">coudac™</div>
+            <div class="tekmino-logo-card">flomodia™</div>
+            <div class="tekmino-logo-card">WEGLOT</div>
+            <div class="tekmino-logo-card">Influence4You</div>
+
+        </div>
+    </div>
+
+</section>
+
+<style>
+
+/* SECTION */
+.tekmino-logo-section{
+    background:#0b0b0b;
+    padding:60px 0;
+    overflow:hidden;
+}
+
+/* TITLE */
+.tekmino-logo-title{
+    text-align:center;
+    color:#fff;
+    margin-bottom:40px;
+    font-size:18px;
+}
+
+.tekmino-logo-title span{
+    background:#ff8c00;
+    color:#000;
+    padding:5px 12px;
+    border-radius:20px;
+}
+
+/* SLIDER */
+.tekmino-logo-slider{
+    width:100%;
+    overflow:hidden;
+}
+
+/* TRACK */
+.tekmino-logo-track{
+    display:flex;
+    gap:40px;
+    width:max-content;
+    animation: tekminoScroll 20s linear infinite;
+}
+
+/* LOGO CARD */
+.tekmino-logo-card{
+    min-width:220px;
+    height:100px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(255,255,255,0.05);
+    border-radius:15px;
+    color:#aaa;
+    font-size:22px;
+    transition:0.3s;
+}
+
+/* HOVER EFFECT */
+.tekmino-logo-card:hover{
+    color:#fff;
+    transform:scale(1.05);
+    box-shadow:0 0 20px rgba(255,140,0,0.4);
+}
+
+/* ANIMATION */
+@keyframes tekminoScroll{
+    from{
+        transform:translateX(0);
+    }
+    to{
+        transform:translateX(-50%);
+    }
+}
+
+</style>
+<footer class="footer">
+
+    <!-- BG EFFECT -->
+    <div class="footer-bg"></div>
+
+    <div class="footer-container">
+
+        <!-- LEFT -->
+        <div class="footer-left">
+
+            <!-- ✅ LOGO IMAGE -->
+            <div class="logo">
+                <img src="logo.webp" alt="Stackly Logo" class="logo-img">
+            </div>
+
+            <p>
+                Every great solution start understand the time into learn about.
+            </p>
+
+            <div class="store">
+                <img src="google.webp">
+                <img src="app.webp">
+            </div>
+
+        </div>
+
+        <!-- SERVICES -->
+        <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">services</a></li>
+                <li><a href="pages.html">Pages</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">contact</a></li>
+            </ul>
+        </div>
+
+        <!-- RESOURCES -->
+        <div class="footer-col">
+            <h4>Resources</h4>
+            <ul>
+                <li><a href="404.html">Contact Us</a></li>
+                <li><a href="404.html">Privacy Policy</a></li>
+                <li><a href="404.html">Recognitions</a></li>
+                <li><a href="404.html">Careers <span class="new">NEW</span></a></li>
+                <li><a href="404.html">News</a></li>
+                <li><a href="404.html">Feedback</a></li>
+            </ul>
+        </div>
+
+        <!-- NEWSLETTER -->
+        <div class="footer-news">
+
+            <h3>Subscribe to Our Newsletter.</h3>
+
+            <div class="newsletter">
+                <input type="email" placeholder="Enter email">
+                <button>➤</button>
+            </div>
+
+            <label class="check">
+                <input type="checkbox"> agree to our Terms & Condition?
+            </label>
+
+        </div>
+
+    </div>
+
+    <!-- BOTTOM -->
+    <div class="footer-bottom">
+
+        <p>Stackly © 2026. All right reserved.</p>
+
+        <div class="social">
+            <span>f</span>
+            <span>i</span>
+            <span>x</span>
+            <span>in</span>
+        </div>
+
+        <p>
+            <a href="404.html">Privacy & Policy</a> • 
+            <a href="404.html">Terms & Condition</a>
+        </p>
+
+    </div>
+
+</footer>
+
+<style>
+/* FOOTER */
+.footer{
+    background:#0b0b0b;
+    color:#fff;
+    padding:80px;
+    position:relative;
+    overflow:hidden;
+}
+
+/* 🔥 WAVE BACKGROUND */
+.footer-bg{
+    position:absolute;
+    width:200%;
+    height:200%;
+    top:-50%;
+    left:-50%;
+
+    background:
+        radial-gradient(circle at center, rgba(255,140,0,0.15), transparent 60%),
+        repeating-radial-gradient(circle, rgba(255,140,0,0.05) 0px, transparent 2px, transparent 60px);
+
+    animation: rotateBg 30s linear infinite;
+    opacity:0.5;
+}
+
+/* SOFT GLOW */
+.footer::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:-10%;
+    width:120%;
+    height:250px;
+    background:radial-gradient(ellipse at center, rgba(255,140,0,0.2), transparent 70%);
+    filter:blur(40px);
+}
+
+/* ANIMATION */
+@keyframes rotateBg{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+/* CONTENT */
+.footer *{
+    position:relative;
+    z-index:2;
+}
+
+/* GRID */
+.footer-container{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 2fr;
+    gap:40px;
+}
+
+/* LOGO IMAGE */
+.logo-img{
+    width:120px;
+    height:auto;
+    filter: drop-shadow(0 0 8px rgba(255,140,0,0.6));
+    transition:0.3s;
+}
+
+.logo-img:hover{
+    transform:scale(1.05);
+    filter: drop-shadow(0 0 15px rgba(255,140,0,1));
+}
+
+/* TEXT */
+.footer-left p{
+    color:#aaa;
+    margin-bottom:15px;
+}
+
+/* STORE */
+.store{
+    display:flex;
+    flex-direction:column;
+}
+
+.store img{
+    width:140px;
+    margin-top:10px;
+}
+
+/* COLUMN */
+.footer-col h4{
+    margin-bottom:15px;
+}
+
+.footer-col ul{
+    list-style:none;
+    padding:0;
+}
+
+.footer-col li{
+    margin-bottom:10px;
+}
+
+/* LINKS */
+.footer a{
+    color:#aaa;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.footer a:hover{
+    color:#ff8c00;
+}
+
+/* NEW TAG */
+.new{
+    background:#ff8c00;
+    color:#000;
+    padding:2px 6px;
+    border-radius:5px;
+    font-size:10px;
+}
+
+/* NEWSLETTER */
+.footer-news h3{
+    margin-bottom:20px;
+}
+
+.newsletter{
+    display:flex;
+    background:#111;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.05);
+}
+
+.newsletter input{
+    flex:1;
+    padding:12px;
+    border:none;
+    background:transparent;
+    color:#fff;
+    outline:none;
+}
+
+.newsletter button{
+    background:#ff8c00;
+    border:none;
+    padding:0 15px;
+    cursor:pointer;
+}
+
+/* CHECK */
+.check{
+    display:block;
+    margin-top:10px;
+    color:#aaa;
+    font-size:13px;
+}
+
+/* BOTTOM */
+.footer-bottom{
+    margin-top:50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px solid rgba(255,255,255,0.1);
+    padding-top:20px;
+}
+
+/* SOCIAL */
+.social{
+    display:flex;
+    justify-content:center;
+}
+
+.social span{
+    margin:0 6px;
+    background:#111;
+    padding:10px;
+    border-radius:50%;
+    transition:0.3s;
+}
+
+.social span:hover{
+    background:#ff8c00;
+    color:#000;
+}
+
+/* 🔥 MOBILE FIX */
+@media(max-width:768px){
+
+    .footer{
+        padding:40px 20px;
+        text-align:center;
+    }
+
+    .footer-container{
+        grid-template-columns:1fr;
+        justify-items:center;
+    }
+
+    .footer-left,
+    .footer-col,
+    .footer-news{
+        max-width:350px;
+        margin:auto;
+    }
+
+    .logo{
+        justify-content:center;
+    }
+
+    .store{
+        align-items:center;
+    }
+
+    .newsletter{
+        justify-content:center;
+    }
+
+    .footer-bottom{
+        flex-direction:column;
+        text-align:center;
+        gap:12px;
+    }
+}
+</style>

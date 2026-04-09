@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loading...</title>
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+/* BODY */
+body{
+  height:100vh;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* BACKGROUND GLOW */
+body::before{
+  content:"";
+  position:absolute;
+  width:400px;
+  height:400px;
+  background: radial-gradient(circle, rgba(255,140,0,0.25), transparent);
+  filter:blur(120px);
+  animation: move 6s infinite alternate;
+}
+
+@keyframes move{
+  from{transform:translate(-80px,-80px);}
+  to{transform:translate(80px,80px);}
+}
+
+/* LOADER */
+.loader{
+  text-align:center;
+  z-index:2;
+}
+
+/* LOGO IMAGE */
+.logo-img{
+  width:140px;
+  animation: zoomIn 1.5s ease forwards, pulse 2s infinite;
+}
+
+/* ANIMATIONS */
+@keyframes zoomIn{
+  from{transform:scale(0.7); opacity:0;}
+  to{transform:scale(1); opacity:1;}
+}
+
+@keyframes pulse{
+  0%{filter:drop-shadow(0 0 5px #ff8c00);}
+  100%{filter:drop-shadow(0 0 25px #ff8c00);}
+}
+
+/* LOADING BAR */
+.progress{
+  width:200px;
+  height:4px;
+  background:#222;
+  margin-top:20px;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.progress span{
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#ff8c00,#ff5e00);
+  animation: load 3s linear forwards;
+}
+
+@keyframes load{
+  to{width:100%;}
+}
+
+/* TEXT */
+.text{
+  margin-top:10px;
+  color:#aaa;
+  font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="loader">
+
+  <!-- 🔥 YOUR LOGO IMAGE -->
+  <img src="logo.webp" alt="Stackly Logo" class="logo-img">
+
+  <!-- PROGRESS BAR -->
+  <div class="progress">
+    <span></span>
+  </div>
+
+  <!-- TEXT -->
+  <div class="text">Loading Stackly...</div>
+
+</div>
+
+<script>
+
+/* AUTO REDIRECT */
+setTimeout(()=>{
+  window.location.href = "home.html";
+}, 3000);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Stackly </title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+/* HEADER */
+.header{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:30px 80px;
+    z-index:1000;
+    transition:0.4s;
+    background:transparent;
+}
+
+.header.scrolled{
+    background:#000000;
+    box-shadow:0 8px 25px rgba(0,0,0,0.5);
+}
+
+/* LOGO */
+.logo img{
+    height: 60px;
+    filter: brightness(0) saturate(100%) invert(56%) sepia(98%) saturate(748%);
+}
+
+/* NAV DESKTOP */
+.nav{
+    display:flex;
+    gap:50px;
+    align-items:center;
+}
+
+.nav a{
+    text-decoration:none;
+    color:#fff;
+    font-size:18px;
+    transition:0.3s;
+}
+
+.nav a:hover,
+.nav .active{
+    color:#ff8215;
+}
+
+.nav a span{
+    font-size:12px;
+    margin-left:6px;
+}
+
+/* LOGIN BUTTON */
+.login-btn{
+    background:#ff7a1a;
+    color:white;
+    padding:10px 30px;
+    border-radius:30px;
+    border:2px solid white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.login-btn:hover{
+    background:white;
+    color:#ff7a1a;
+}
+
+/* HAMBURGER */
+.hamburger{
+    display:none;
+    font-size:32px;
+    color:white;
+    cursor:pointer;
+}
+
+/* OVERLAY */
+.overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    background:rgba(0,0,0,0.5);
+    opacity:0;
+    visibility:hidden;
+    transition:0.3s;
+    z-index:999;
+}
+
+.overlay.active{
+    opacity:1;
+    visibility:visible;
+}
+
+/* CLOSE BUTTON */
+.close-btn{
+    display:none;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+
+    .header{
+        padding:20px;
+    }
+
+    .logo img{
+        height:40px;
+    }
+
+    .nav{
+        position:fixed;
+        top:0;
+        right:-100%;
+        width:75%;
+        height:100vh;
+        background:#000000;
+        flex-direction:column;
+        align-items:flex-start;
+        padding:100px 30px;
+        gap:25px;
+        transition:0.4s ease;
+        z-index:1000;
+
+        transform:translateX(100%);
+        opacity:0;
+    }
+
+    .nav.active{
+        right:0;
+        transform:translateX(0);
+        opacity:1;
+    }
+
+    /* ANIMATION ITEMS */
+    .nav a{
+        opacity:0;
+        transform:translateX(30px);
+    }
+
+    .nav.active a{
+        opacity:1;
+        transform:translateX(0);
+        transition:0.4s;
+    }
+
+    .nav.active a:nth-child(2){ transition-delay:0.1s; }
+    .nav.active a:nth-child(3){ transition-delay:0.2s; }
+    .nav.active a:nth-child(4){ transition-delay:0.3s; }
+    .nav.active a:nth-child(5){ transition-delay:0.4s; }
+    .nav.active a:nth-child(6){ transition-delay:0.5s; }
+    .nav.active a:nth-child(7){ transition-delay:0.6s; }
+
+    /* MOBILE LOGIN */
+    .mobile-login{
+        margin-top:20px;
+        background:#ff7a1a;
+        padding:12px;
+        width:100%;
+        text-align:center;
+        border-radius:25px;
+        color:white;
+    }
+
+    .right{
+        display:none;
+    }
+
+    .hamburger{
+        display:block;
+    }
+
+    /* CLOSE BUTTON */
+    .close-btn{
+        display:block;
+        position:absolute;
+        top:20px;
+        right:20px;
+        font-size:28px;
+        color:white;
+        cursor:pointer;
+    }
+}
+.mobile-login{
+    display:none;
+}
+@media(max-width:900px){
+    .mobile-login{
+        display:block;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<header class="header" id="header">
+
+    <div class="logo">
+        <img src="logo.webp" alt="Stackly Logo">
+    </div>
+
+    <nav class="nav" id="nav">
+
+        <!-- CLOSE -->
+        <div class="close-btn" id="closeBtn">✕</div>
+
+        <a href="home.html">𝖧𝖮𝖬𝖤</a>
+        <a href="about.html">𝙰𝙱𝙾𝚄𝚃</a>
+        <a href="services.html">𝚂𝙴𝚁𝚅𝙸𝙲𝙴</a>
+        <a href="blog.html" class="active">𝙱𝙻𝙾𝙶 </a>
+        <a href="pages.html">𝙿𝙰𝙶𝙴𝚂</a>
+        <a href="contact.html">𝙲𝙾𝙽𝚃𝙰𝙲𝚃</a>
+
+        <!-- MOBILE LOGIN -->
+        <a href="login.html" class="mobile-login">𝙻𝙾𝙶𝙸𝙽</a>
+
+    </nav>
+
+    <div class="right">
+        <a href="login.html" class="login-btn">𝙻𝙾𝙶𝙸𝙽</a>
+    </div>
+
+    <div class="hamburger" id="hamburger">☰</div>
+
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+
+
+<script>
+const hamburger = document.getElementById("hamburger");
+const nav = document.getElementById("nav");
+const overlay = document.getElementById("overlay");
+const closeBtn = document.getElementById("closeBtn");
+
+hamburger.onclick = () => {
+    nav.classList.add("active");
+    overlay.classList.add("active");
+};
+
+overlay.onclick = closeMenu;
+closeBtn.onclick = closeMenu;
+
+function closeMenu(){
+    nav.classList.remove("active");
+    overlay.classList.remove("active");
+}
+
+const header = document.getElementById("header");
+
+window.addEventListener("scroll", () => {
+    if(window.scrollY > 50){
+        header.classList.add("scrolled");
+    } else {
+        header.classList.remove("scrolled");
+    }
+});
+</script>
+<section class="about-hero">
+
+    <!-- STRIP BACKGROUND -->
+    <div class="about-bg"></div>
+
+    <div class="about-content">
+
+        <h1>BLOG</h1>
+
+        <div class="breadcrumb">
+            <span>🏠 Home</span>
+            <span>›</span>
+            <span class="active">BLOG</span>
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+/* SECTION */
+.about-hero{
+    min-height:420px; /* 🔥 bigger */
+    background:#0b0b0b;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    padding:80px 20px;
+}
+
+/* 🔥 STRIP BACKGROUND (STATIC) */
+.about-bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:
+        radial-gradient(circle at right, rgba(255,140,0,0.3), transparent 60%),
+        repeating-radial-gradient(
+            circle,
+            rgba(255,140,0,0.1) 0px,
+            transparent 2px,
+            transparent 50px
+        );
+    opacity:0.8;
+}
+
+/* EXTRA WAVE GLOW */
+.about-hero::after{
+    content:"";
+    position:absolute;
+    width:120%;
+    height:250px;
+    bottom:-60px;
+    left:-10%;
+    background:radial-gradient(ellipse at center, rgba(255,140,0,0.25), transparent 70%);
+    filter:blur(50px);
+}
+
+/* CONTENT */
+.about-content{
+    position:relative;
+    z-index:2;
+}
+
+/* TITLE */
+.about-content h1{
+    font-size:72px;
+    margin-bottom:25px;
+    font-weight:600;
+}
+
+/* BREADCRUMB */
+.breadcrumb{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:rgba(255,255,255,0.08);
+    padding:12px 25px;
+    border-radius:30px;
+    font-size:14px;
+    backdrop-filter:blur(10px);
+}
+
+.breadcrumb span{
+    color:#ccc;
+}
+
+.breadcrumb .active{
+    color:#ff8c00;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    .about-hero{
+        min-height:260px;
+        padding:60px 15px;
+    }
+
+    .about-content h1{
+        font-size:42px;
+    }
+
+}
+
+</style>
+<section class="blog-sec">
+
+  <p class="blog-tag">[ LATEST BLOG ]</p>
+
+  <h1>
+    Smart Tools For Creative 
+    <span class="blog-wave">Financial</span><br>
+    Planning
+  </h1>
+
+  <div class="blog-main">
+
+    <!-- LEFT -->
+    <div class="blog-left">
+
+      <!-- CARD 1 -->
+      <div class="blog-card fade">
+        <img src="blog1.webp">
+        <div class="blog-content">
+          <p class="meta">Aug 06, 2024 • No Comment</p>
+          <h3>How To Easily Understand Your Insurance Contract</h3>
+          <p>With a robust suite of products ranging from digital banking.</p>
+          <span>Read More ↗</span>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="blog-card fade">
+        <img src="blog2.webp">
+        <div class="blog-content">
+          <p class="meta">Aug 07, 2024 • No Comment</p>
+          <h3>The Basics Of Financial Responsibility</h3>
+          <p>With a robust suite of products ranging from digital banking.</p>
+          <span>Read More ↗</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT BIG CARD -->
+    <div class="blog-right fade">
+      <img src="portfolio.webp">
+
+      <div class="blog-content">
+        <p class="meta">Aug 08, 2024 • No Comment</p>
+        <h3>Effective Financial Management Crucial For Most Organizations</h3>
+        <p>We are at the forefront of revolutionizing financial solutions bridging modern banking.</p>
+        <span>Read More ↗</span>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+
+/* SECTION */
+.blog-sec {
+  padding: 110px 90px;
+  background: radial-gradient(circle at top, #111 0%, #000 70%);
+  text-align: center;
+  color:#fff;
+}
+
+/* TAG */
+.blog-tag{
+  color:#ff8c00;
+  margin-bottom:12px;
+  letter-spacing:3px;
+  font-weight:500;
+}
+
+/* TITLE */
+.blog-sec h1 {
+  font-size: 50px;
+  margin-bottom: 70px;
+  line-height: 1.2;
+}
+
+/* ORANGE WAVE */
+.blog-wave {
+  position: relative;
+  color:#ff8c00;
+}
+
+.blog-wave::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg,#ff8c00,#ff5e00);
+  border-radius: 10px;
+  opacity: 0.7;
+}
+
+/* MAIN */
+.blog-main {
+  display: flex;
+  gap: 30px;
+}
+
+/* LEFT */
+.blog-left {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* CARD */
+.blog-card {
+  display: flex;
+  gap: 15px;
+  background: linear-gradient(145deg,#0d0d0d,#141414);
+  border-radius: 20px;
+  padding: 15px;
+  text-align: left;
+  border:1px solid rgba(255,140,0,0.1);
+  transition:0.4s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* GLOW EFFECT */
+.blog-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent,rgba(255,140,0,0.15),transparent);
+  opacity:0;
+  transition:0.4s;
+}
+
+.blog-card:hover::before{
+  opacity:1;
+}
+
+/* HOVER */
+.blog-card:hover{
+  transform:translateY(-8px) scale(1.01);
+  box-shadow:0 20px 50px rgba(255,140,0,0.25);
+  border:1px solid #ff8c00;
+}
+
+/* RIGHT CARD */
+.blog-right {
+  width: 50%;
+  background: linear-gradient(145deg,#0d0d0d,#141414);
+  border-radius: 20px;
+  overflow: hidden;
+  text-align: left;
+  border:1px solid rgba(255,140,0,0.1);
+  transition:0.4s;
+  position: relative;
+}
+
+.blog-right:hover{
+  transform: translateY(-10px);
+  box-shadow:0 25px 70px rgba(255,140,0,0.3);
+  border:1px solid #ff8c00;
+}
+
+/* IMAGE FIX */
+.blog-card img{
+  width: 40%;
+  border-radius:15px;
+  object-fit:cover;
+}
+
+.blog-right img{
+  width:100%;
+  height:280px;
+  object-fit:cover;
+}
+
+/* CONTENT */
+.blog-content {
+  padding: 20px;
+}
+
+.blog-content h3 {
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+/* META */
+.meta {
+  font-size: 13px;
+  color: #aaa;
+}
+
+/* READ MORE */
+.blog-content span{
+  color:#ff8c00;
+  cursor:pointer;
+  font-weight:500;
+  transition:0.3s;
+}
+
+.blog-content span:hover{
+  letter-spacing:1px;
+}
+
+/* ANIMATION */
+.fade {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.8s ease;
+}
+
+.fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+
+  .blog-sec {
+    padding: 70px 20px;
+  }
+
+  .blog-sec h1 {
+    font-size: 30px;
+  }
+
+  .blog-main {
+    flex-direction: column;
+  }
+
+  .blog-left,
+  .blog-right {
+    width: 100%;
+  }
+
+  .blog-card {
+    flex-direction: column;
+  }
+
+  .blog-card img {
+    width:100%;
+    height:180px;
+  }
+
+}
+
+</style>
+
+<script>
+
+/* 🔥 SCROLL ANIMATION */
+const blogFade = document.querySelectorAll(".fade");
+
+window.addEventListener("scroll", () => {
+
+  const trigger = window.innerHeight * 0.85;
+
+  blogFade.forEach((el, i) => {
+    const top = el.getBoundingClientRect().top;
+
+    if (top < trigger) {
+      setTimeout(() => {
+        el.classList.add("show");
+      }, i * 150);
+    }
+  });
+
+});
+
+</script>
+<section class="finto-blog-big">
+
+  <h1 class="blog-title">Latest Insights</h1>
+
+  <div class="blog-grid">
+
+    <!-- CARD -->
+    <div class="blog-card">
+      <img src="blog1.webp">
+      <div class="content">
+        <span>Aug 02, 2024 • No Comment</span>
+        <h3>How To Easily Understand Your Insurance Contract</h3>
+        <p>Modern banking solutions simplified for users.</p>
+        <a href="#">Read More ↗</a>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <img src="blog2.webp">
+      <div class="content">
+        <span>Aug 02, 2024 • No Comment</span>
+        <h3>Wages And Benefits Growth Deals Yet Another Blow</h3>
+        <p>Business growth strategies with fintech.</p>
+        <a href="#">Read More ↗</a>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <img src="blog3.webp">
+      <div class="content">
+        <span>Aug 02, 2024 • No Comment</span>
+        <h3>Unwinding EEUR Issuance And Boosting</h3>
+        <p>Advanced financial tools for better control.</p>
+        <a href="#">Read More ↗</a>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <img src="feed2.webp">
+      <div class="content">
+        <span>Aug 02, 2024 • No Comment</span>
+        <h3>Transforming Payments With Blockchain</h3>
+        <p>Blockchain changing the future of payments.</p>
+        <a href="#">Read More ↗</a>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <img src="feed1.webp">
+      <div class="content">
+        <span>Aug 02, 2024 • No Comment</span>
+        <h3>Smart Investment Planning For Beginners</h3>
+        <p>Learn how to invest wisely with simple strategies.</p>
+        <a href="#">Read More ↗</a>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <img src="blog1.webp">
+      <div class="content">
+        <span>Aug 02, 2024 • No Comment</span>
+        <h3>Digital Banking Security Tips</h3>
+        <p>Keep your transactions safe with these tips.</p>
+        <a href="#">Read More ↗</a>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <img src="blog2.webp">
+      <div class="content">
+        <span>Aug 02, 2024 • No Comment</span>
+        <h3>How To Manage Personal Finances Easily</h3>
+        <p>Control your spending and save efficiently.</p>
+        <a href="#">Read More ↗</a>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <img src="data1.webp">
+      <div class="content">
+        <span>Aug 02, 2024 • No Comment</span>
+        <h3>Future Of Cashless Payments</h3>
+        <p>Explore the rise of digital transactions worldwide.</p>
+        <a href="#">Read More ↗</a>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+
+/* SECTION */
+.finto-blog-big {
+  padding: 110px 80px;
+  background: radial-gradient(circle at top, #111 0%, #000 70%);
+  color: #fff;
+}
+
+/* TITLE */
+.blog-title {
+  text-align: center;
+  font-size: 46px;
+  margin-bottom: 70px;
+  position: relative;
+}
+
+/* ORANGE UNDERLINE */
+.blog-title::after{
+  content:"";
+  width:80px;
+  height:4px;
+  background:#ff8c00;
+  display:block;
+  margin:12px auto 0;
+  border-radius:10px;
+}
+
+/* GRID */
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+/* CARD */
+.blog-card {
+  background: linear-gradient(145deg,#0d0d0d,#141414);
+  border-radius: 25px;
+  overflow: hidden;
+  border:1px solid rgba(255,140,0,0.08);
+  transform: translateY(40px);
+  opacity: 0;
+  transition: all 0.5s ease;
+  position: relative;
+}
+
+/* GLOW EFFECT */
+.blog-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent,rgba(255,140,0,0.2),transparent);
+  opacity:0;
+  transition:0.4s;
+}
+
+.blog-card:hover::before{
+  opacity:1;
+}
+
+/* SHOW ANIMATION */
+.blog-card.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* IMAGE */
+.blog-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+/* CONTENT */
+.blog-card .content {
+  padding: 22px;
+}
+
+.blog-card span {
+  font-size: 13px;
+  color: #aaa;
+}
+
+/* TITLE */
+.blog-card h3 {
+  margin: 10px 0;
+  font-size: 20px;
+}
+
+/* TEXT */
+.blog-card p {
+  color: #ccc;
+  font-size: 14px;
+}
+
+/* LINK */
+.blog-card a {
+  display: inline-block;
+  margin-top: 12px;
+  color: #ff8c00;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.blog-card a:hover {
+  letter-spacing: 1px;
+}
+
+/* HOVER */
+.blog-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 25px 60px rgba(255,140,0,0.25);
+  border:1px solid #ff8c00;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+
+  .finto-blog-big {
+    padding: 70px 20px;
+  }
+
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+</style>
+
+<script>
+
+const blogCards = document.querySelectorAll('.blog-card');
+
+window.addEventListener("scroll", () => {
+
+  blogCards.forEach((card, index) => {
+
+    const rect = card.getBoundingClientRect();
+
+    if (rect.top < window.innerHeight - 100) {
+
+      setTimeout(() => {
+        card.classList.add("show");
+      }, index * 120);
+
+    }
+
+  });
+
+});
+
+</script>
+<footer class="footer">
+
+    <!-- BG EFFECT -->
+    <div class="footer-bg"></div>
+
+    <div class="footer-container">
+
+        <!-- LEFT -->
+        <div class="footer-left">
+
+            <!-- ✅ LOGO IMAGE -->
+            <div class="logo">
+                <img src="logo.webp" alt="Stackly Logo" class="logo-img">
+            </div>
+
+            <p>
+                Every great solution start understand the time into learn about.
+            </p>
+
+            <div class="store">
+                <img src="google.webp">
+                <img src="app.webp">
+            </div>
+
+        </div>
+
+        <!-- SERVICES -->
+        <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">services</a></li>
+                <li><a href="pages.html">Pages</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">contact</a></li>
+            </ul>
+        </div>
+
+        <!-- RESOURCES -->
+        <div class="footer-col">
+            <h4>Resources</h4>
+            <ul>
+                <li><a href="404.html">Contact Us</a></li>
+                <li><a href="404.html">Privacy Policy</a></li>
+                <li><a href="404.html">Recognitions</a></li>
+                <li><a href="404.html">Careers <span class="new">NEW</span></a></li>
+                <li><a href="404.html">News</a></li>
+                <li><a href="404.html">Feedback</a></li>
+            </ul>
+        </div>
+
+        <!-- NEWSLETTER -->
+        <div class="footer-news">
+
+            <h3>Subscribe to Our Newsletter.</h3>
+
+            <div class="newsletter">
+                <input type="email" placeholder="Enter email">
+                <button>➤</button>
+            </div>
+
+            <label class="check">
+                <input type="checkbox"> agree to our Terms & Condition?
+            </label>
+
+        </div>
+
+    </div>
+
+    <!-- BOTTOM -->
+    <div class="footer-bottom">
+
+        <p>Stackly © 2026. All right reserved.</p>
+
+        <div class="social">
+            <span>f</span>
+            <span>i</span>
+            <span>x</span>
+            <span>in</span>
+        </div>
+
+        <p>
+            <a href="404.html">Privacy & Policy</a> • 
+            <a href="404.html">Terms & Condition</a>
+        </p>
+
+    </div>
+
+</footer>
+
+<style>
+/* FOOTER */
+.footer{
+    background:#0b0b0b;
+    color:#fff;
+    padding:80px;
+    position:relative;
+    overflow:hidden;
+}
+
+/* 🔥 WAVE BACKGROUND */
+.footer-bg{
+    position:absolute;
+    width:200%;
+    height:200%;
+    top:-50%;
+    left:-50%;
+
+    background:
+        radial-gradient(circle at center, rgba(255,140,0,0.15), transparent 60%),
+        repeating-radial-gradient(circle, rgba(255,140,0,0.05) 0px, transparent 2px, transparent 60px);
+
+    animation: rotateBg 30s linear infinite;
+    opacity:0.5;
+}
+
+/* SOFT GLOW */
+.footer::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:-10%;
+    width:120%;
+    height:250px;
+    background:radial-gradient(ellipse at center, rgba(255,140,0,0.2), transparent 70%);
+    filter:blur(40px);
+}
+
+/* ANIMATION */
+@keyframes rotateBg{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+/* CONTENT */
+.footer *{
+    position:relative;
+    z-index:2;
+}
+
+/* GRID */
+.footer-container{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 2fr;
+    gap:40px;
+}
+
+/* LOGO IMAGE */
+.logo-img{
+    width:120px;
+    height:auto;
+    filter: drop-shadow(0 0 8px rgba(255,140,0,0.6));
+    transition:0.3s;
+}
+
+.logo-img:hover{
+    transform:scale(1.05);
+    filter: drop-shadow(0 0 15px rgba(255,140,0,1));
+}
+
+/* TEXT */
+.footer-left p{
+    color:#aaa;
+    margin-bottom:15px;
+}
+
+/* STORE */
+.store{
+    display:flex;
+    flex-direction:column;
+}
+
+.store img{
+    width:140px;
+    margin-top:10px;
+}
+
+/* COLUMN */
+.footer-col h4{
+    margin-bottom:15px;
+}
+
+.footer-col ul{
+    list-style:none;
+    padding:0;
+}
+
+.footer-col li{
+    margin-bottom:10px;
+}
+
+/* LINKS */
+.footer a{
+    color:#aaa;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.footer a:hover{
+    color:#ff8c00;
+}
+
+/* NEW TAG */
+.new{
+    background:#ff8c00;
+    color:#000;
+    padding:2px 6px;
+    border-radius:5px;
+    font-size:10px;
+}
+
+/* NEWSLETTER */
+.footer-news h3{
+    margin-bottom:20px;
+}
+
+.newsletter{
+    display:flex;
+    background:#111;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.05);
+}
+
+.newsletter input{
+    flex:1;
+    padding:12px;
+    border:none;
+    background:transparent;
+    color:#fff;
+    outline:none;
+}
+
+.newsletter button{
+    background:#ff8c00;
+    border:none;
+    padding:0 15px;
+    cursor:pointer;
+}
+
+/* CHECK */
+.check{
+    display:block;
+    margin-top:10px;
+    color:#aaa;
+    font-size:13px;
+}
+
+/* BOTTOM */
+.footer-bottom{
+    margin-top:50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px solid rgba(255,255,255,0.1);
+    padding-top:20px;
+}
+
+/* SOCIAL */
+.social{
+    display:flex;
+    justify-content:center;
+}
+
+.social span{
+    margin:0 6px;
+    background:#111;
+    padding:10px;
+    border-radius:50%;
+    transition:0.3s;
+}
+
+.social span:hover{
+    background:#ff8c00;
+    color:#000;
+}
+
+/* 🔥 MOBILE FIX */
+@media(max-width:768px){
+
+    .footer{
+        padding:40px 20px;
+        text-align:center;
+    }
+
+    .footer-container{
+        grid-template-columns:1fr;
+        justify-items:center;
+    }
+
+    .footer-left,
+    .footer-col,
+    .footer-news{
+        max-width:350px;
+        margin:auto;
+    }
+
+    .logo{
+        justify-content:center;
+    }
+
+    .store{
+        align-items:center;
+    }
+
+    .newsletter{
+        justify-content:center;
+    }
+
+    .footer-bottom{
+        flex-direction:column;
+        text-align:center;
+        gap:12px;
+    }
+}
+</style>

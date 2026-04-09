@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+  background:#040404;
+  color:#fff;
+  padding:20px;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+.header h2{font-weight:500;}
+
+.icons{
+  display:flex;
+  gap:10px;
+}
+
+.icon{
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  background:#111;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* ACTION BUTTONS */
+.actions{
+  display:flex;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.btn{
+  padding:10px 14px;
+  border-radius:12px;
+  background:#111;
+  border:1px solid #222;
+  text-decoration:none;
+  color:#fff;
+}
+
+.btn.orange{
+  background:linear-gradient(90deg,#ff8c00,#ff5e00);
+  color:#000;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:20px;
+}
+
+/* CARD */
+.card{
+  background:#0d0d0d;
+  border-radius:20px;
+  padding:20px;
+  border:1px solid rgba(255,140,0,0.08);
+}
+
+/* STATS */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-bottom:20px;
+}
+
+.stat{
+  background:#111;
+  padding:15px;
+  border-radius:15px;
+}
+
+.badge{
+  background:#222;
+  padding:4px 8px;
+  border-radius:10px;
+  font-size:12px;
+  float:right;
+}
+
+/* CHART */
+.chart{
+  height:180px;
+  display:flex;
+  align-items:flex-end;
+  gap:12px;
+}
+
+.bar{
+  width:20px;
+  background:#222;
+  border-radius:5px;
+}
+
+.bar.active{
+  height:140px;
+  background:linear-gradient(#ff8c00,#ff5e00);
+  box-shadow:0 0 20px #ff8c00;
+}
+
+/* RIGHT */
+.right-top{
+  margin-bottom:20px;
+}
+
+.search{
+  width:100%;
+  padding:10px;
+  background:#111;
+  border:none;
+  border-radius:10px;
+  color:#fff;
+}
+
+/* CREDIT CARD */
+.credit-card{
+  height:160px;
+  border-radius:20px;
+  padding:20px;
+  background:linear-gradient(135deg,#111,#1a1a1a);
+  margin-top:15px;
+}
+
+/* QUICK ACTION */
+.quick{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+
+.quick a{
+  padding:8px 10px;
+  background:#111;
+  border-radius:10px;
+  text-decoration:none;
+  color:#fff;
+}
+
+/* LIMIT */
+.limit{
+  height:6px;
+  background:#222;
+  border-radius:10px;
+  margin-top:10px;
+  overflow:hidden;
+}
+
+.limit div{
+  width:60%;
+  height:100%;
+  background:#ff8c00;
+}
+
+/* TABLE */
+.table{
+  margin-top:20px;
+}
+
+.row{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr 1fr;
+  padding:10px;
+  border-bottom:1px solid #222;
+}
+
+/* STATUS */
+.status{
+  padding:4px 8px;
+  border-radius:10px;
+  font-size:12px;
+}
+
+.green{background:#0f5132;}
+.red{background:#842029;}
+.yellow{background:#664d03;}
+
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h2>Dashboard</h2>
+  <div class="icons">
+    <div class="icon">🔍</div>
+    <div class="icon">⚙️</div>
+    <div class="icon">👤</div>
+  </div>
+</div>
+
+<!-- ACTIONS -->
+<div class="actions">
+  <a href="login.html" class="btn"><-BACK TO LOGIN</a>
+  <a href="404.html" class="btn">Export</a>
+  <a href="404.html" class="btn orange">+ New Payment</a>
+</div>
+
+<div class="grid">
+
+<!-- LEFT -->
+<div>
+
+  <div class="stats">
+    <div class="stat">
+      <span>Total Revenue</span>
+      <span class="badge">+8%</span>
+      <h3>$19,270</h3>
+    </div>
+
+    <div class="stat">
+      <span>Total Saving</span>
+      <span class="badge">+8%</span>
+      <h3>$19,270</h3>
+    </div>
+
+    <div class="stat">
+      <span>Monthly Expense</span>
+      <span class="badge">+8%</span>
+      <h3>$19,270</h3>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Cash Flow</h3>
+
+    <div class="chart">
+      <div class="bar" style="height:80px"></div>
+      <div class="bar" style="height:110px"></div>
+      <div class="bar" style="height:90px"></div>
+      <div class="bar active"></div>
+      <div class="bar" style="height:100px"></div>
+      <div class="bar" style="height:70px"></div>
+    </div>
+  </div>
+
+  <div class="card table">
+    <div class="row"><b>User</b><b>Amount</b><b>Date</b><b>Status</b></div>
+
+    <div class="row">
+      <span>Savannah</span>
+      <span>$1164</span>
+      <span>Jun 10</span>
+      <span class="status green">Received</span>
+    </div>
+
+    <div class="row">
+      <span>Jordan</span>
+      <span>$1072</span>
+      <span>Jun 16</span>
+      <span class="status red">Failed</span>
+    </div>
+
+    <div class="row">
+      <span>Alexis</span>
+      <span>$977</span>
+      <span>Jun 20</span>
+      <span class="status yellow">Processed</span>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- RIGHT -->
+<div>
+
+  <div class="right-top">
+    <input class="search" placeholder="Search...">
+  </div>
+
+  <div class="card">
+    <div class="credit-card">
+      <p>**** **** **** 6541</p>
+      <h3>Anjumon Sharear</h3>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Quick Action</h3>
+    <div class="quick">
+      <a href="404.html">Top up</a>
+      <a href="404.html">Transfer</a>
+      <a href="404.html">Request</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Daily Limit</h3>
+    <p>$1200 used</p>
+    <div class="limit"><div></div></div>
+  </div>
+
+</div>
+
+</div>
+
+</body>
+</html>
